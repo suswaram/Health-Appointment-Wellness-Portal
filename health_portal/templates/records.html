@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+    <h1>My Health Records</h1>
+    <a href="{{ url_for('new_record') }}" class="btn btn-primary mb-3">Upload New Record</a>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Date Uploaded</th>
+                <th>Description</th>
+                <th>File</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for record in records %}
+            <tr>
+                <td>{{ record.uploaded_at.strftime('%Y-%m-%d') }}</td>
+                <td>{{ record.description }}</td>
+                <td><a href="{{ url_for('static', filename='uploads/' + record.file_path) }}" target="_blank">View File</a></td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="3">No records found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

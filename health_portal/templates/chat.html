@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block content %}
+    <h1>AI Chat Assistant</h1>
+    <div id="chat-box" class="border p-3 mb-3" style="height: 300px; overflow-y: scroll; background: #fff;">
+        <div class="text-muted">Type 'Hello' to start...</div>
+    </div>
+    <div class="input-group mb-3">
+        <input type="text" id="user-input" class="form-control" placeholder="Type your message...">
+        <div class="input-group-append">
+            <button class="btn btn-outline-secondary" type="button" id="send-btn">Send</button>
+        </div>
+    </div>
+    
+    <script>
+        const chatBox = document.getElementById('chat-box');
+        const userInput = document.getElementById('user-input');
+        const sendBtn = document.getElementById('send-btn');
+
+        function appendMessage(sender, text) {
+            const msgDiv = document.createElement('div');
+            msgDiv.className = 'mb-2';
+            msgDiv.innerHTML = `<strong>${sender}:</strong> ${text}`;
+            chatBox.appendChild(msgDiv);
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+        sendBtn.addEventListener('click', () => {
+            const message = userInput.value;
+            if (!message) return;
+
+            appendMessage('You', message);
+            userInput.value = '';
+
+            fetch('/api/chat', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ message: message })
+            })
+            .then(response => response.json())
+            .then(data => {
+                appendMessage('Bot', data.response);
+            });
+        });
+
+        userInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                sendBtn.click();
+            }
+        });
+    </script>
+{% endblock %}
