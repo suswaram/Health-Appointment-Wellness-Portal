@@ -1,0 +1,8 @@
+.answer-box {
+  white-space: pre-wrap;
+  background: #0b1220;
+  color: #e7eefc;
+  padding: 14px;
+  border-radius: 10px;
+  font-size: 0.95rem;
+}
